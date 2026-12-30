@@ -1,0 +1,6 @@
+{
+  "name": "license-roster",
+  "version": "1.0.0",
+  "description": "Roster-scale license monitoring with batch verdicts over live TX, CO, CT board data.",
+  "mcpServers": "./mcp.json"
+}
