@@ -1,0 +1,152 @@
+[
+ {
+  "arguments": {
+   "board": "CO",
+   "license_number": "373",
+   "name": "Pitts"
+  },
+  "name": "check_license",
+  "note": "G1 VALID by number+name, Pitts OTA"
+ },
+ {
+  "arguments": {
+   "board": "CT",
+   "license_number": "13734",
+   "name": "Samantha Wilson"
+  },
+  "name": "check_license",
+  "note": "G2 name+number hit, EMT"
+ },
+ {
+  "arguments": {
+   "board": "CO",
+   "license_number": "6005522"
+  },
+  "name": "check_license",
+  "note": "G3 EXPIRED, Hauck COS"
+ },
+ {
+  "arguments": {
+   "members": [
+    {
+     "board": "CO",
+     "license_number": "373",
+     "name": "Pitts",
+     "ref": "emp-001"
+    },
+    {
+     "board": "CO",
+     "license_number": "6005522",
+     "name": "Hauck",
+     "ref": "emp-002"
+    },
+    {
+     "board": "CO",
+     "license_number": "19957",
+     "name": "Lehman",
+     "ref": "emp-003",
+     "license_type": "PHATP"
+    },
+    {
+     "board": "CO",
+     "license_number": "19190",
+     "name": "Aung",
+     "ref": "emp-004"
+    },
+    {
+     "board": "CT",
+     "license_number": "999999999",
+     "name": "Zzznonexistent Person",
+     "ref": "emp-005"
+    }
+   ]
+  },
+  "name": "roster_check",
+  "note": "G4 roster of 5 mixed verdicts"
+ },
+ {
+  "arguments": {
+   "board": "CO",
+   "days": 30,
+   "limit": 10
+  },
+  "name": "expiring_soon",
+  "note": "G5 expiring soon CO"
+ },
+ {
+  "arguments": {
+   "board": "TX",
+   "license_number": "999999999"
+  },
+  "name": "check_license",
+  "note": "G6 NOT_FOUND TX"
+ },
+ {
+  "arguments": {
+   "board": "CO",
+   "license_number": "19190",
+   "name": "Aung"
+  },
+  "name": "discipline_search",
+  "note": "G7 discipline, Aung fine"
+ },
+ {
+  "arguments": {
+   "board": "TX",
+   "license_number": "3418",
+   "name": "Smith"
+  },
+  "name": "discipline_search",
+  "note": "G7b TX has no discipline field, stated plainly"
+ },
+ {
+  "arguments": {
+   "board": "TX",
+   "license_number": "3418"
+  },
+  "name": "check_license",
+  "note": "G8 AMBIGUOUS number across TX types"
+ },
+ {
+  "arguments": {
+   "fleet_ref": "license-roster:CO-DORA:19190"
+  },
+  "name": "add_to_roster",
+  "note": "G10a WRF add_to_roster, Aung"
+ },
+ {
+  "arguments": {
+   "roster": [
+    {
+     "entity": {
+      "fleet_ref": "license-roster:CO-DORA:19190",
+      "display_name": "Myo Zan Aung",
+      "kind": "license",
+      "attributes": {
+       "license_type": "PHA"
+      }
+     }
+    },
+    {
+     "entity": {
+      "fleet_ref": "license-roster:CT-ELICENSE:70.013734",
+      "display_name": "Samantha Wilson",
+      "kind": "license",
+      "attributes": {
+       "license_type": "Emergency Medical Technician"
+      }
+     }
+    },
+    "restaurant-risk:NYC:40362758",
+    "childcare:TX:123456"
+   ]
+  },
+  "name": "check_roster",
+  "note": "G10b WRF cross-kind roster, 2 verdicts + 2 FOREIGN_REF"
+ },
+ {
+  "arguments": {},
+  "name": "board_coverage",
+  "note": "G9 coverage and live counts"
+ }
+]
