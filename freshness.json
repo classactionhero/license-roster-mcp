@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-12-28T22:46:14.978661+00:00",
+  "method": "Live Socrata probes (count(*) and max expiration) from refresh.py",
+  "boards": {
+    "TX": {
+      "board": "TX",
+      "label": "Texas TDLR, All Licenses",
+      "domain": "data.texas.gov",
+      "dataset_id": "7358-krk7",
+      "api": "https://data.texas.gov/resource/7358-krk7.json",
+      "probed_at": "2026-12-28T22:40:30.885508+00:00",
+      "row_count": 1009977,
+      "max_expiration_raw": "9/9/2028",
+      "sample_fields": [
+        "business_county",
+        "business_name",
+        "continuing_education_flag",
+        "license_expiration_date_mmddccyy",
+        "license_number",
+        "license_subtype",
+        "license_type",
+        "mailing_address_county",
+        "owner_name"
+      ],
+      "probe_seconds": 88.1
+    },
+    "CO": {
+      "board": "CO",
+      "label": "Colorado DORA, Professional and Occupational Licenses",
+      "domain": "data.colorado.gov",
+      "dataset_id": "7s5z-vewr",
+      "api": "https://data.colorado.gov/resource/7s5z-vewr.json",
+      "probed_at": "2026-12-28T22:41:58.956045+00:00",
+      "row_count": 1625268,
+      "max_expiration_raw": "2032-12-21T00:00:00.000",
+      "sample_fields": [
+        "city",
+        "firstname",
+        "lastname",
+        "licenseexpirationdate",
+        "licensefirstissuedate",
+        "licenselastreneweddate",
+        "licensenumber",
+        "licensestatusdescription",
+        "licensetype",
+        "linktoverifylicense",
+        "linktoviewhealthcareprofile",
+        "mailzipcode",
+        "middlename",
+        "state"
+      ],
+      "probe_seconds": 121.1
+    },
+    "CT": {
+      "board": "CT",
+      "label": "Connecticut eLicense, State Licenses and Credentials",
+      "domain": "data.ct.gov",
+      "dataset_id": "ngch-56tr",
+      "api": "https://data.ct.gov/resource/ngch-56tr.json",
+      "probed_at": "2026-12-28T22:44:00.037393+00:00",
+      "row_count": 2693269,
+      "max_expiration_raw": "3004-06-30T00:00:00.000",
+      "sample_fields": [
+        "active",
+        "address",
+        "city",
+        "credential",
+        "credentialid",
+        "credentialnumber",
+        "credentialtype",
+        "effectivedate",
+        "expirationdate",
+        "fullcredentialcode",
+        "issuedate",
+        "name",
+        "recordrefreshedon",
+        "state",
+        "status",
+        "statusreason",
+        "type",
+        "zip"
+      ],
+      "probe_seconds": 134.9
+    }
+  }
+}
