@@ -1,0 +1,10 @@
+{
+  "name": "license-roster",
+  "description": "Roster-scale license monitoring with batch verdicts over live TX, CO, CT board data.",
+  "version": "1.0.0",
+  "mcpServers": {
+    "license-roster": {
+      "httpUrl": "https://license-roster-mcp.jzeichner.workers.dev/mcp"
+    }
+  }
+}
