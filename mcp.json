@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "license-roster": {
+      "url": "https://license-roster-mcp.jzeichner.workers.dev/mcp",
+      "type": "streamable-http"
+    }
+  }
+}
