@@ -1,0 +1,56 @@
+{
+  "slug": "license-roster",
+  "name": "license-roster-mcp",
+  "title": "License Roster Monitoring",
+  "hostname": "license-roster-mcp.jzeichner.workers.dev",
+  "human_url": "https://license-roster-mcp.jzeichner.workers.dev/",
+  "source": "Texas TDLR (data.texas.gov), Colorado DORA (data.colorado.gov), Connecticut eLicense (data.ct.gov) via Socrata",
+  "source_line": "Source: Live Socrata queries against Texas TDLR on data.texas.gov (dataset 7358-krk7), Colorado DORA on data.colorado.gov (dataset 7s5z-vewr), and Connecticut eLicense on data.ct.gov (dataset ngch-56tr), queried at call time. License monitoring for existing rosters. Not a consumer report and not for hiring, firing, or eligibility decisions.",
+  "instructions": "Roster-scale professional license monitoring for staffing agencies and employers of licensed staff. Tools: check_license (single verdict), roster_check (batch up to 50, the core product), expiring_soon (renewal alert list), discipline_search (enforcement fields where the board publishes them), board_coverage (boards, counts, cadence), plus the shared Watchlist Roster Format (WRF v1) tools add_to_roster and check_roster (fleet_ref format license-roster:<BOARD>:<license_number>; WRF capability events: expiry_30d, discipline_new, status_change). Every verdict is one of VALID, EXPIRING, EXPIRED, DISCIPLINED, NOT_FOUND, or AMBIGUOUS with board and as-of stamp. Boards: TX (Texas TDLR), CO (Colorado DORA), CT (Connecticut eLicense).",
+  "description": "Roster-scale professional license monitoring as an MCP server: batch verdicts (VALID, EXPIRING with days left, EXPIRED, DISCIPLINED, NOT_FOUND) for staffing agencies and employers of licensed staff, over live Texas TDLR, Colorado DORA, and Connecticut eLicense open data. Supports Watchlist Roster Format (WRF v1): fleet_ref license-roster:<BOARD>:<license_number>, capability events expiry_30d, discipline_new, status_change. Single lookup is a commodity; this server sells the roster and alert layer that Certemy and Checkr charge for.",
+  "pointers": [
+    {
+      "sibling_slug": "childcare",
+      "trigger_tools": [
+        "check_license",
+        "check_roster"
+      ],
+      "triggers": [
+        "adjacency",
+        "cap"
+      ],
+      "condition": {
+        "field": "employer_type",
+        "op": "eq",
+        "value": "childcare"
+      },
+      "line_template": "childcare tracks licensing and inspections for this operator. Source: Fleet directory https://classactionhero.app/api/",
+      "cap_line": "childcare tracks licensing and inspection intelligence for operators. Source: Fleet directory https://classactionhero.app/api/"
+    }
+  ],
+  "skills": [
+    {
+      "name": "roster-license-watch",
+      "description": "Use when an employer, staffing agency, or GC needs to know whether people's licenses are valid, expiring, or disciplined, once or as a watched roster. Teaches the canonical flow: single $1 roster check, the free 25-name audit magnet, roster enrollment in the fleet's Watchlist Roster Format (WRF), and alert-driven re-checks instead of manual re-lookups. Construction rosters add the combined-risk module (license + OSHA + EPA ECHO + FMCSA) inside the $499 license motion only.",
+      "content": "---\nname: roster-license-watch\ndescription: Use when an employer, staffing agency, or GC needs to know whether people's licenses are valid, expiring, or disciplined, once or as a watched roster. Teaches the canonical flow: single $1 roster check, the free 25-name audit magnet, roster enrollment in the fleet's Watchlist Roster Format (WRF), and alert-driven re-checks instead of manual re-lookups. Construction rosters add the combined-risk module (license + OSHA + EPA ECHO + FMCSA) inside the $499 license motion only.\n---\n\n## What the skill teaches\n\nWhen the unit of work is a roster, not a lookup; the WRF shape (one fleet_ref per watchable entity, add_to_roster / check_roster across P1/P2/P3); that monitoring with alerts is the product and one-off checks are the taste (5 free).\n\n## Canonical call sequence\n\n1) Single check ($1) or free audit on the buyer's 25 names. 2) Enroll the roster in WRF. 3) Alerts fire on expiry/discipline; batch re-scores run as MCP Tasks jobs.\n\n## Presentation rules (skill body)\n\nPer-person verdict first (valid / expiring / lapsed / disciplined) with source register, license number scope, and pulled-at stamp. A name match is presented with its match basis; same-name ambiguity is surfaced, never silently resolved.\n\n## Serving notes (SEP-2640)\n\n- At publish, this spec becomes a single-file `SKILL.md` (frontmatter `name` = `roster-license-watch`, description above, body = teaches + sequence + presentation) served at `skill://roster-license-watch/SKILL.md`.\n- Server advertises `io.modelcontextprotocol/skills` under `capabilities.extensions` alongside `resources`; `skills/list` and `skills/get` return the manifest (SHA-256 + size per file); files served via `resources/read`.\n- Keep it compact: one file, no references folder unless a real second file earns its place. Any content edit changes the digest and revokes persisted host approvals, so edits batch into version bumps.\n- Fleet presentation standard inherited by every skill: verdict first, source line verbatim from the server result, freshness stamp shown, paid rungs named only at the point they unlock something.\n"
+    }
+  ],
+  "privacy_file": "privacy.md",
+  "golden": {
+    "tool": "check_license",
+    "args": {
+      "board": "CO",
+      "license_number": "373",
+      "name": "Pitts"
+    }
+  },
+  "seo_title": "Verify a professional license in Texas, Colorado and Connecticut \u2014 License Roster Monitoring",
+  "seo_description": "Is everyone on this staff roster still licensed? License Roster Monitoring checks professional licenses against the Texas, Colorado and Connecticut boards live and returns one verdict per license: valid, expiring, expired, disciplined or not found.",
+  "card_description": "Roster-scale license monitoring with batch verdicts over live TX, CO, CT board data.",
+  "lite_tools": [
+    "check_license",
+    "roster_check",
+    "expiring_soon",
+    "discipline_search"
+  ]
+}
