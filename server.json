@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "Check whether a contractor or professional's license is real, current and clean \u2014 single lookup, batch, or roster monitoring (TX, CO, CT, DE, NYC).",
+  "description": "Check if a contractor license is real, current and clean. Lookup, batch, or roster monitoring.",
   "name": "app.classactionhero/license-roster",
   "remotes": [
     {
