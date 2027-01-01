@@ -1,16 +1,16 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Check whether a contractor or professional's license is real, current and clean \u2014 single lookup, batch, or roster monitoring (TX, CO, CT, DE, NYC).",
   "name": "app.classactionhero/license-roster",
-  "description": "Verify professional and contractor licenses in TX, CO and CT: lookup, batch checks, monitoring.",
-  "title": "License Roster Monitoring",
-  "version": "1.0.2",
-  "websiteUrl": "https://license-roster-mcp.jzeichner.workers.dev/",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://license-roster-mcp.jzeichner.workers.dev/mcp"
     }
   ],
+  "title": "License Roster Monitoring",
+  "version": "1.2.1",
+  "websiteUrl": "https://license-roster-mcp.jzeichner.workers.dev/",
   "repository": {
     "url": "https://github.com/classactionhero/license-roster-mcp",
     "source": "github"
